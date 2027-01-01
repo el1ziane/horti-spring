@@ -1,6 +1,7 @@
 package com.projeto.service;
 
 import java.util.Date;
+import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -82,6 +83,19 @@ public class AuthService {
         } catch (Exception e) {
             System.out.println("Erro ao verificar a expiração do token: " + e.getMessage());
             return true;
+        }
+    }
+
+    // Devolve o e-mail do dono do token, ou vazio se o token for falso ou estiver vencido.
+    public Optional<String> emailDoToken(String token) {
+        try {
+            return Optional.ofNullable(Jwts.parser()
+                    .setSigningKey(secretKey)
+                    .parseClaimsJws(token)
+                    .getBody()
+                    .getSubject());
+        } catch (Exception e) {
+            return Optional.empty();
         }
     }
 

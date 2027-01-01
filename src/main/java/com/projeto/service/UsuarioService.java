@@ -91,6 +91,11 @@ public class UsuarioService {
     }
 
     public boolean redefinirSenha(String token, String novaSenha) {
+        // Sem esta checagem, um pedido sem token encontraria o usuário que não pediu recuperação
+        // (token nulo no banco) e trocaria a senha dele.
+        if (token == null || authService.isTokenExpired(token)) {
+            return false;
+        }
         Optional<Usuario> usuarioOpt = usuarioRepository.findByToken(token);
         if (usuarioOpt.isPresent()) {
             Usuario usuario = usuarioOpt.get();

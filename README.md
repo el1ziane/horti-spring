@@ -83,7 +83,7 @@ No Windows, use `mvnw.cmd spring-boot:run`. A API responde em `http://localhost:
 sh mvnw test
 ```
 
-O teste confere se a aplicação inicia. Ele usa um banco em memória, então não precisa do PostgreSQL nem do `.env`.
+Os testes conferem se a aplicação inicia e se a API recusa quem não fez login. Eles usam um banco em memória, então não precisam do PostgreSQL nem do `.env`.
 
 ## 🔗 Rotas principais
 
@@ -100,6 +100,8 @@ O teste confere se a aplicação inicia. Ele usa um banco em memória, então n�
 | `/api/despesa` | Despesas |
 | `/api/faturamento/mes/{mesAno}` | Faturamento do mês |
 
+Só o login e a recuperação de senha são abertos. As outras rotas exigem o token que o login devolve, no cabeçalho `Authorization: Bearer <token>`. Sem ele, a resposta é `401`.
+
 ## 📁 Organização do código
 
 ```text
@@ -115,7 +117,6 @@ src/main/java/com/projeto
 
 ## 🗺️ Próximos passos
 
-- [ ] Exigir o token de login em todas as rotas da API
 - [ ] Escrever testes para as regras de negócio
 
 ## 👩‍💻 Autora
